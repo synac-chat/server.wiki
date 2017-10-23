@@ -1,1 +1,1 @@
-Welcome to the unnamed wiki!
+Welcome to the synac wiki!
