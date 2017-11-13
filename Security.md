@@ -11,17 +11,15 @@ List of security related things that are important to know.
 
 # E2E security
 
-The protocol is designed to accept non-UTF bytes,
-so it's possible for the client to E2E encrypt data.  
-Here's how the official client (will) handle E2E encryption:
+Here's how the official client handles E2E encryption:
 
   - Details  
     AES 256-bit CBC encrypts the message with a random key and IV.
     RSA 3072-bit encrypts the AES key and IV.
   - Key exchange
     - User #1 generates a public and private key.
-    - User #1 shares this key with User #2 *somehow* manually.
+    - User #1 shares the generated public key with User #2 *somehow* manually.
     - User #2 also generates a public and private key.
-    - User #2 shares this key with User #1 encrypted with the public key.
-    - Selected messages to User #2 are encrypted with User #2's public key.
-    - Selected messages to User #1 are encrypted with User #1's public key.
+    - User #2 shares the generated public key with User #1 *somehow* manually.
+    - Private messages to User #2 are encrypted with User #1's public key.
+    - Private messages to User #1 are encrypted with User #2's public key.
