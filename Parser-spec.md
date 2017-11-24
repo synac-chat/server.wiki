@@ -48,14 +48,14 @@ if buffer != ""
 
 Here's a few examples on how it should act:
 
-`hello world`   -> ["hello", "world"]  
-`"hello world"` -> ["hello world"]  
-`hel"lo wor"ld` -> ["hel\"lo", "wor\"ld"]  
-`"hello wor"ld` -> ["hello world"]  
-`hello\ world`  -> ["hello\\", "world"]  
-`hello ""   world` -> ["hello", "world"]  
-`\h\e\l\l\o world` -> ["\\h\\e\\l\\l\\o", "world"]  
-`\"hello world\"`  -> ["\"hello", "world\""]  
-`\\\"hello world\\\"` -> ["\\\"hello", "world\\\""]
+`hello world`   -> `["hello", "world"]`  
+`"hello world"` -> `["hello world"]`  
+`hel"lo wor"ld` -> `["hel\"lo", "wor\"ld"]`  
+`"hello wor"ld` -> `["hello world"]`  
+`hello\ world`  -> `["hello\\", "world"]`  
+`hello ""   world` -> `["hello", "world"]`  
+`\h\e\l\l\o world` -> `["\\h\\e\\l\\l\\o", "world"]`  
+`\"hello world\"`  -> `["\"hello", "world\""]`  
+`\\\"hello world\\\"` -> `["\\\"hello", "world\\\""]`
 
 Rust implementation of the parser can be seen in client/src/parser.rs
