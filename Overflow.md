@@ -2,7 +2,7 @@ What happens when you have **too many** messages?
 
 ### Overflow
 
-According to the protocol, IDs are stored in a either pointer-sized integer (see `usize`).  
+According to the protocol, IDs are stored in a pointer-sized integer (see `usize`).  
 This means IDs go as far as they can on the system's resources, and cannot really be changed to go higher.
 
 However, the official implementation uses SQLite, and is therefor limited to a 64-bit signed integer (see `i64`).  
@@ -19,7 +19,7 @@ What will probably happen is that it will work fine.
 Let's take a look:
 
 When SQL increments IDs over 9,223,372,036,854,775,807, it *should* wrap around to -9,223,372,036,854,775,808.  
-Then this program tries to convert the ID to a `usize`. A usize has to be more than 0.  
+Then this program tries to convert the ID to a `usize`. A usize has to be more than or equal to 0.  
 So that wraps back around to 9,223,372,036,854,775,808.  
 *In theory*, this means that it should work fine up to 18,446,744,073,709,551,615!  
 After this number is reached, you should start seing IDs overlapping.  
@@ -30,5 +30,5 @@ Then the very second one. Et.c. *In theory.*
 
 No. Let's put this into perspective.  
 As I'm writing this, the current amount of *seconds* since January 1 1970 is 1505578225.  
-That's 0.00000000016% of the minimum limit, and 0.00000000008% of the likely limit.  
+That's 0.00000000016% of the certain limit, and 0.00000000008% of the likely limit.  
 In fact, even if you sent a message per second, it would take you more than 100,000,000 years to reach the limit.
