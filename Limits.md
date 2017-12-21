@@ -22,8 +22,6 @@ To prevent these... unfunny pranks... we set hard limits you may not bypass.
 | --------------------- | ---------- | ------------------ |
 | Username length       | 1..128     | 2..32              |
 | Channel name length   | 1..128     | 2..32              |
-| Attribute name length | 1..128     | 2..32              |
-| Attribute amount      | 2048       | 128                |
 | Message length        | 1..16384   | 1..1024            |
 
 ## Bypassing?
